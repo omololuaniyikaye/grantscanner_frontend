@@ -201,7 +201,7 @@ const AnalyticsDashboard = ({ grants }) => {
                     '#8B5CF6', // Purple
                     '#06B6D4', // Cyan
                 ],
-                borderWidth: 2,
+                borderWidth: 0.5,
                 borderColor: '#ffffff'
             }]
         };
