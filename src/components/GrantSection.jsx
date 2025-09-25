@@ -29,12 +29,21 @@ const GrantSection = (
       <div className="bg-white/95 backdrop-blur-md rounded-3xl p-5 shadow-xl">
         <div className="flex justify-between items-center mb-5">
           <h2 className="text-xl font-bold text-gray-800">💼 Grant Opportunities</h2>
-          <button 
-            onClick={() => setShowAddForm(true)}
-            className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors text-sm font-semibold"
-          >
-            ➕ Add New
-          </button>
+          <div className="flex gap-2">
+            <button 
+              onClick={() => loadOpportunities()}
+              className="bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition-colors text-sm font-semibold"
+              disabled={loading}
+            >
+              🔄 Refresh
+            </button>
+            <button 
+              onClick={() => setShowAddForm(true)}
+              className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors text-sm font-semibold"
+            >
+              ➕ Add New
+            </button>
+          </div>
         </div>
         
         <LoadingSpinner visible={loading} message="Loading grant opportunities..." />
