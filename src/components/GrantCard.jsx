@@ -149,7 +149,7 @@ const GrantCard = ({ grant, handleStatusUpdate, showNotification, onGrantUpdate,
               {display}
             </div>
           </div>
-
+          {/* 
           <div className={`bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-4 py-2 rounded-full text-center ${daysUntil <= 7 ? 'text-red-800' :
             daysUntil <= 30 ? 'text-yellow-800' :
               'text-blue-800'
@@ -158,6 +158,26 @@ const GrantCard = ({ grant, handleStatusUpdate, showNotification, onGrantUpdate,
             <div className="text-base font-semibold flex items-center justify-center gap-1">
               <span>⏰</span>
               {daysUntil ? `${daysUntil} ${daysUntil === 1 ? "day" : "days"}` : "Unknown"}
+            </div>
+          </div> */}
+
+          <div className={`bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-4 py-2 rounded-full text-center ${
+            daysUntil < 0 ? 'text-red-900' :
+            daysUntil <= 7 ? 'text-red-800' :
+            daysUntil <= 30 ? 'text-yellow-800' :
+            'text-blue-800'
+          }`}>
+            <div className="text-[10px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">
+              {daysUntil < 0 ? 'Status' : 'Days Left'}
+            </div>
+            <div className="text-base font-semibold flex items-center justify-center gap-1">
+              <span>{daysUntil < 0 ? '❌' : '⏰'}</span>
+              {daysUntil < 0 
+                ? "Application deadline past"
+                : daysUntil 
+                  ? `${daysUntil} ${daysUntil === 1 ? "day" : "days"}` 
+                  : "Unknown"
+              }
             </div>
           </div>
 
