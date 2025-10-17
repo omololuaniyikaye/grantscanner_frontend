@@ -5,15 +5,15 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
 }
 
@@ -57,13 +57,18 @@ code {
 }
 
 .header-logo-inline::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -50%;
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
   transform: rotate(45deg);
   animation: logoShine 3s ease-in-out infinite;
 }
@@ -75,7 +80,8 @@ code {
 }
 
 .header-logo-inline {
-  animation: logoFloat 4s ease-in-out infinite, logoPulse 2s ease-in-out infinite alternate;
+  animation: logoFloat 4s ease-in-out infinite,
+    logoPulse 2s ease-in-out infinite alternate;
 }
 
 @keyframes logoPulse {
@@ -84,7 +90,8 @@ code {
   }
 
   100% {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), 0 0 20px 5px rgba(102, 126, 234, 0.2);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1),
+      0 0 20px 5px rgba(102, 126, 234, 0.2);
   }
 }
 
@@ -95,7 +102,6 @@ code {
   }
 
   @keyframes logoFloat {
-
     0%,
     100% {
       transform: translateY(0px) rotate(0deg) scale(1);
@@ -132,7 +138,6 @@ code {
 }
 
 @keyframes logoFloat {
-
   0%,
   100% {
     transform: translateY(0px) rotate(0deg) scale(1);
