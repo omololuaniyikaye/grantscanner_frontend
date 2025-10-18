@@ -67,20 +67,6 @@ export default function () {
         >
           <MailQuestionMark /> Send Custom Email
         </button>
-
-        <button
-          onClick={handleDownloadExcel}
-          className="px-5 py-3 flex items-center justify-center gap-3 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all"
-        >
-          <Sheet /> Download Excel
-        </button>
-
-        <button
-          onClick={() => setShowReport(true)}
-          className="px-5 py-3 flex items-center justify-center gap-3 bg-gradient-to-r from-yellow-500 to-yellow-600 text-white rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all"
-        >
-          <ChartSpline /> Quarterly Report
-        </button>
       </div>
     </div>
   );

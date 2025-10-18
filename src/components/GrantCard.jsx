@@ -160,13 +160,15 @@ const GrantCard = ({
   return (
     <>
       <div
-        className={`rounded-2xl p-4 mb-4 transition-all duration-300 hover:transform hover:translate-x-1 hover:shadow-lg ${getCardStyling()}`}
+        className={`rounded-xl p-3 mb-3 transition-all duration-300 hover:transform hover:translate-x-1 hover:shadow-lg ${getCardStyling()}`}
       >
-        <div className="flex justify-between items-start mb-3">
-          <h3 className="font-semibold text-gray-800 text-lg">{grant.title}</h3>
-          <div className="flex items-center gap-2">
+        <div className="flex justify-between items-start mb-2">
+          <h3 className="font-semibold text-gray-800 text-base">
+            {grant.title}
+          </h3>
+          <div className="flex items-center gap-1.5">
             {grant.is_new && (
-              <span className="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+              <span className="bg-green-500 text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold">
                 NEW
               </span>
             )}
@@ -174,11 +176,11 @@ const GrantCard = ({
             {/* Edit Button */}
             <button
               onClick={() => setShowEditModal(true)}
-              className="p-1 text-blue-600 hover:text-blue-800 hover:bg-blue-100 rounded-full transition-colors"
+              className="p-0.5 text-blue-600 hover:text-blue-800 hover:bg-blue-100 rounded-full transition-colors"
               title="Edit Grant"
             >
               <svg
-                className="w-4 h-4"
+                className="w-3 h-3"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -195,11 +197,11 @@ const GrantCard = ({
             {/* Delete Button */}
             <button
               onClick={() => setShowDeleteConfirm(true)}
-              className="p-1 text-red-600 hover:text-red-800 hover:bg-red-100 rounded-full transition-colors"
+              className="p-0.5 text-red-600 hover:text-red-800 hover:bg-red-100 rounded-full transition-colors"
               title="Delete Grant"
             >
               <svg
-                className="w-4 h-4"
+                className="w-3 h-3"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -216,13 +218,13 @@ const GrantCard = ({
         </div>
 
         {/* Card-style badges for key info - glassy effect */}
-        <div className="flex flex-wrap justify-left gap-3 mb-3">
+        <div className="flex flex-wrap justify-left gap-2 mb-2">
           {/* Important info as glassy badges with titles - inverted pyramid layout */}
-          <div className="bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-4 py-2 rounded-full text-center">
-            <div className="text-[10px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">
+          <div className="bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-3 py-1.5 rounded-full text-center">
+            <div className="text-[8px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">
               Amount
             </div>
-            <div className="text-green-800 text-base font-semibold flex items-center justify-center gap-1">
+            <div className="text-green-800 text-xs font-semibold flex items-center justify-center gap-1">
               <span>💵</span>
               {grant.amount && grant.amount.length > 0
                 ? (() => {
@@ -247,7 +249,7 @@ const GrantCard = ({
           </div>
 
           <div
-            className={`bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-4 py-2 rounded-full text-center ${
+            className={`bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-3 py-1.5 rounded-full text-center ${
               daysUntil <= 7
                 ? "text-red-800"
                 : daysUntil <= 30
@@ -255,28 +257,17 @@ const GrantCard = ({
                 : "text-blue-800"
             }`}
           >
-            <div className="text-[10px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">
+            <div className="text-[8px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">
               Deadline
             </div>
-            <div className="text-base font-semibold flex items-center justify-center gap-1">
+            <div className="text-xs font-semibold flex items-center justify-center gap-1">
               <span>📅</span>
               {display}
             </div>
           </div>
-          {/* 
-          <div className={`bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-4 py-2 rounded-full text-center ${daysUntil <= 7 ? 'text-red-800' :
-            daysUntil <= 30 ? 'text-yellow-800' :
-              'text-blue-800'
-            }`}>
-            <div className="text-[10px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">Days Left</div>
-            <div className="text-base font-semibold flex items-center justify-center gap-1">
-              <span>⏰</span>
-              {daysUntil ? `${daysUntil} ${daysUntil === 1 ? "day" : "days"}` : "Unknown"}
-            </div>
-          </div> */}
 
           <div
-            className={`bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-4 py-2 rounded-full text-center ${
+            className={`bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-3 py-1.5 rounded-full text-center ${
               daysUntil < 0
                 ? "text-red-900"
                 : daysUntil <= 7
@@ -286,24 +277,24 @@ const GrantCard = ({
                 : "text-blue-800"
             }`}
           >
-            <div className="text-[10px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">
+            <div className="text-[8px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">
               {daysUntil < 0 ? "Status" : "Days Left"}
             </div>
-            <div className="text-base font-semibold flex items-center justify-center gap-1">
+            <div className="text-xs font-semibold flex items-center justify-center gap-1">
               <span>{daysUntil < 0 ? "❌" : "⏰"}</span>
               {daysUntil < 0
-                ? "Application deadline past"
+                ? "Deadline past"
                 : daysUntil
                 ? `${daysUntil} ${daysUntil === 1 ? "day" : "days"}`
                 : "Unknown"}
             </div>
           </div>
 
-          <div className="bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-4 py-2 rounded-full text-center">
-            <div className="text-[10px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">
+          <div className="bg-white/20 backdrop-blur-sm border border-white/30 shadow-md px-3 py-1.5 rounded-full text-center">
+            <div className="text-[8px] font-bold text-gray-500 mb-0.5 uppercase tracking-wider">
               Region
             </div>
-            <div className="text-gray-800 text-base font-semibold flex items-center justify-center gap-1">
+            <div className="text-gray-800 text-xs font-semibold flex items-center justify-center gap-1">
               <span>🌍</span>
               {grant.geography}
             </div>
@@ -311,32 +302,32 @@ const GrantCard = ({
         </div>
 
         {/* Secondary info as mini glass badges with titles - centered pyramid style */}
-        <div className="flex flex-wrap justify-left gap-2 mb-4">
-          <div className="bg-white/25 backdrop-blur-md border border-white/40 shadow-sm px-3 py-1 rounded-full text-center">
-            <div className="text-[9px] font-bold text-gray-600 mb-0.5 uppercase tracking-wider">
+        <div className="flex flex-wrap justify-left gap-1.5 mb-3">
+          <div className="bg-white/25 backdrop-blur-md border border-white/40 shadow-sm px-2 py-0.5 rounded-full text-center">
+            <div className="text-[7px] font-bold text-gray-600 mb-0.5 uppercase tracking-wider">
               Funder
             </div>
-            <div className="text-gray-700 text-sm font-medium flex items-center justify-center gap-1">
+            <div className="text-gray-700 text-[11px] font-medium flex items-center justify-center gap-1">
               <span>💰</span>
               {grant.funder}
             </div>
           </div>
 
-          <div className="bg-white/25 backdrop-blur-md border border-white/40 shadow-sm px-3 py-1 rounded-full text-center">
-            <div className="text-[9px] font-bold text-gray-600 mb-0.5 uppercase tracking-wider">
+          <div className="bg-white/25 backdrop-blur-md border border-white/40 shadow-sm px-2 py-0.5 rounded-full text-center">
+            <div className="text-[7px] font-bold text-gray-600 mb-0.5 uppercase tracking-wider">
               Category
             </div>
-            <div className="text-gray-700 text-sm font-medium flex items-center justify-center gap-1">
+            <div className="text-gray-700 text-[11px] font-medium flex items-center justify-center gap-1">
               <span>📂</span>
               {grant.category}
             </div>
           </div>
 
-          <div className="bg-white/25 backdrop-blur-md border border-white/40 shadow-sm px-3 py-1 rounded-full text-center">
-            <div className="text-[9px] font-bold text-gray-600 mb-0.5 uppercase tracking-wider">
+          <div className="bg-white/25 backdrop-blur-md border border-white/40 shadow-sm px-2 py-0.5 rounded-full text-center">
+            <div className="text-[7px] font-bold text-gray-600 mb-0.5 uppercase tracking-wider">
               Sub Category
             </div>
-            <div className="text-gray-700 text-sm font-medium flex items-center justify-center gap-1">
+            <div className="text-gray-700 text-[11px] font-medium flex items-center justify-center gap-1">
               <span>🏷️</span>
               {grant.sub_category && grant.sub_category.trim().length > 0
                 ? grant.sub_category
@@ -344,41 +335,41 @@ const GrantCard = ({
             </div>
           </div>
         </div>
-        <div className="mb-4 text-sm text-gray-700">
+        <div className="mb-3 text-xs text-gray-700">
           <strong>Summary:</strong> {grant.summary}
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-1.5 mb-3">
           <a
             href={grant.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1 bg-blue-500 text-white rounded-lg text-xs font-semibold hover:bg-blue-600 transition-colors"
+            className="px-2 py-0.5 bg-blue-500 text-white rounded-lg text-[11px] font-semibold hover:bg-blue-600 transition-colors"
           >
             🔗 View Details
           </a>
           <button
             onClick={() => setShowEmailModal(true)}
-            className="px-3 py-1 bg-purple-500 text-white rounded-lg text-xs font-semibold hover:bg-purple-600 transition-colors"
+            className="px-2 py-0.5 bg-purple-500 text-white rounded-lg text-[11px] font-semibold hover:bg-purple-600 transition-colors"
           >
             📧 Email This
           </button>
           <button
             onClick={() => {}}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${"bg-gray-500 text-white hover:bg-gray-600"}`}
+            className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold transition-colors ${"bg-gray-500 text-white hover:bg-gray-600"}`}
             disabled={true}
           >
             Generate Proposal
           </button>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-semibold">Application Status:</span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-semibold">Application Status:</span>
           <select
             value={currentStatus}
             onChange={handleStatusChange}
             disabled={false}
-            className={`px-3 py-2 rounded-lg text-sm font-semibold border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all ${`${currentStatusOption.color} cursor-pointer hover:shadow-md`}`}
+            className={`px-2 py-1 rounded-lg text-xs font-semibold border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all ${`${currentStatusOption.color} cursor-pointer hover:shadow-md`}`}
           >
             {statusOptions.map((option) => (
               <option key={option.value} value={option.value}>

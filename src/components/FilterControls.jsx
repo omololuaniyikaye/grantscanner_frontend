@@ -45,10 +45,12 @@ const MultiSelect = ({ label, options, selected, onChange }) => {
 
   return (
     <div className="relative" ref={containerRef}>
-      <label className="block mb-2 font-semibold text-gray-600">{label}</label>
+      <label className="block mb-1.5 font-semibold text-gray-600 text-sm">
+        {label}
+      </label>
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="w-full flex justify-between items-center p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 bg-white hover:bg-gray-50 transition"
+        className="w-full flex justify-between items-center p-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 bg-white hover:bg-gray-50 transition text-sm"
       >
         <span className="truncate text-gray-700">
           {selected.length > 0
@@ -56,21 +58,21 @@ const MultiSelect = ({ label, options, selected, onChange }) => {
             : `Select ${label2.toLowerCase()}...`}
         </span>
         <ChevronDown
-          size={16}
+          size={14}
           className={`transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
       {open && (
-        <div className="absolute z-50 mt-2 w-full bg-white border border-gray-200 rounded-xl shadow-lg p-2">
+        <div className="absolute z-50 mt-1.5 w-full bg-white border border-gray-200 rounded-lg shadow-lg p-1.5">
           {/* Header */}
-          <div className="flex justify-between items-center mb-2 px-2">
-            <span className="text-sm font-semibold text-gray-700">{label}</span>
-            <div className="flex gap-2">
+          <div className="flex justify-between items-center mb-1.5 px-1.5">
+            <span className="text-xs font-semibold text-gray-700">{label}</span>
+            <div className="flex gap-1.5">
               {selected.length > 0 && (
                 <button
                   onClick={clearAll}
-                  className="text-xs text-blue-500 hover:underline"
+                  className="text-[10px] text-blue-500 hover:underline"
                 >
                   Clear
                 </button>
@@ -78,7 +80,7 @@ const MultiSelect = ({ label, options, selected, onChange }) => {
               {selected.length < options.length && (
                 <button
                   onClick={selectAll}
-                  className="text-xs text-green-500 hover:underline"
+                  className="text-[10px] text-green-500 hover:underline"
                 >
                   Select All
                 </button>
@@ -87,19 +89,19 @@ const MultiSelect = ({ label, options, selected, onChange }) => {
           </div>
 
           {/* Options */}
-          <div className="max-h-56 overflow-y-auto space-y-1">
+          <div className="max-h-42 overflow-y-auto space-y-0.5">
             {options.map((opt) => (
               <button
                 key={opt}
                 onClick={() => toggleOption(opt)}
-                className={`w-full text-left flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition ${
+                className={`w-full text-left flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs transition ${
                   selected.includes(opt)
                     ? "bg-blue-100 text-blue-600 font-semibold"
                     : "hover:bg-gray-50 text-gray-700"
                 }`}
               >
                 <Check
-                  size={14}
+                  size={12}
                   className={`transition-opacity ${
                     selected.includes(opt) ? "opacity-100" : "opacity-0"
                   }`}
@@ -147,7 +149,7 @@ const FilterControls = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] bg-black/40 backdrop-blur-sm flex justify-end"
+        className="fixed right-0 inset-y-0 z-[100] bg-black/40 backdrop-blur-sm flex justify-end"
         onClick={handleCloseFilterModal}
       >
         {/* Sidebar panel */}
@@ -157,23 +159,23 @@ const FilterControls = ({
           exit={{ x: "100%" }} // ✅ Slide out to right
           transition={{ type: "spring", stiffness: 120, damping: 20 }}
           onClick={(e) => e.stopPropagation()} // prevent close on inner click
-          className="relative w-full sm:w-[350px] h-full bg-white shadow-2xl p-6 overflow-y-auto" // ✅ Reduced width from 450px → 380px
+          className="relative w-full sm:w-[280px] md:w-[300px] h-full bg-white shadow-2xl p-4 overflow-y-auto"
         >
           {/* Header */}
-          <div className="flex justify-between items-center mb-5">
-            <h2 className="text-xl font-bold text-gray-800">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-base font-bold text-gray-800">
               🛠️ Filters & Actions
             </h2>
             <button
               onClick={handleCloseFilterModal}
-              className="p-2 rounded-full hover:bg-gray-100"
+              className="p-1.5 rounded-full hover:bg-gray-100"
             >
-              <X size={20} />
+              <X size={16} />
             </button>
           </div>
 
           {/* --- FILTER GRID --- */}
-          <div className="grid grid-cols-1 md:grid-cols-1 gap-4 mb-5">
+          <div className="grid grid-cols-1 gap-3 mb-4">
             <MultiSelect
               label2="Category"
               label="📂 Category"
@@ -225,26 +227,35 @@ const FilterControls = ({
               onChange={(val) => onFilterChange({ ...filters, continent: val })}
             />
 
+            {console.log("Status filter:", filters.status)}
+
             <MultiSelect
               label2="Status"
               label="📊 Status"
               options={[
-                "new",
-                "applied",
-                "not-applied",
-                "under-review",
-                "accepted",
-                "rejected",
-                "waitlisted",
-                "withdrawn",
-                "not-applicable",
+                "New",
+                "Applied",
+                "Not Applied",
+                "Under Review",
+                "Accepted",
+                "Rejected",
+                "Waitlisted",
+                "Withdrawn",
+                "Not Applicable",
               ]}
-              selected={filters.status}
-              onChange={(val) => onFilterChange({ ...filters, status: val })}
+              selected={filters.status.map((s) =>
+                s.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
+              )}
+              onChange={(val) =>
+                onFilterChange({
+                  ...filters,
+                  status: val.map((s) => s.toLowerCase().replace(/\s+/g, "-")),
+                })
+              }
             />
 
             <div className="flex flex-col">
-              <label className="mb-2 font-semibold text-gray-600">
+              <label className="mb-1.5 font-semibold text-gray-600 text-sm">
                 🔍 Search
               </label>
               <input
@@ -254,7 +265,7 @@ const FilterControls = ({
                   onFilterChange({ ...filters, search: e.target.value })
                 }
                 placeholder="Search grants..."
-                className="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors"
+                className="w-full p-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition-colors text-sm"
               />
             </div>
 
@@ -268,7 +279,7 @@ const FilterControls = ({
                   search: "",
                 })
               }
-              className="px-5 py-3 bg-gray-100 border rounded-xl text-gray-700 hover:bg-gray-200"
+              className="px-4 py-2 bg-gray-100 border rounded-lg text-gray-700 hover:bg-gray-200 text-sm font-medium"
             >
               Reset Filters
             </button>

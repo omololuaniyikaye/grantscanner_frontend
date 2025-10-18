@@ -25,13 +25,13 @@ const GrantSection = ({
 
   return (
     <>
-      <div className="bg-white/95 backdrop-blur-md p-5 shadow-xl">
+      <div className="mt-10 bg-white/95 backdrop-blur-md p-5 shadow-xl">
         <div className="flex justify-between items-center mb-5">
           <div className="flex items-center gap-2">
             <div className="bg-black/10 p-3 rounded-full">
               <PackageOpen />
             </div>
-            <h2 className="text-xl font-bold text-gray-800 ">
+            <h2 className="text-[18px] font-bold text-gray-800 ">
               <span>Grant Opportunities</span>
             </h2>
           </div>

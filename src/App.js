@@ -502,34 +502,37 @@ const App = () => {
 
   return (
     <div className="flex min-h-screen bg-gradient-to-br from-purple-100 via-blue-50 to-purple-100">
-      {/* Sidebar */}
-      <Sidebar
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        isMobileOpen={isMobileOpen}
-        setIsMobileOpen={setIsMobileOpen}
-        onLogout={() => {
-          setIsAuthenticated(false);
-          localStorage.removeItem("isAuthenticated");
+      <ActionsContext.Provider
+        value={{
+          handleRefresh,
+          handleSendEmail,
+          handleDownloadExcel,
+          handleSendCustomEmail,
+          showReport,
+          setShowReport,
+          isScrapingActive,
+          loadReport,
+          loading,
+          showNotification,
+          filteredGrants,
+          stats,
         }}
-      />
-
-      {/* Main Content */}
-      <div className="flex-1 transition-all duration-300">
-        <Header
+      >
+        {/* Sidebar */}
+        <Sidebar
+          activeTab={activeTab}
           lastScanInfo={lastScanInfo}
-          handleOpenFilterModal={() => setShowFilterModal(true)}
-          handleCloseFilterModal={() => setShowFilterModal(false)}
-          showFilterModal={showFilterModal}
+          setActiveTab={setActiveTab}
+          isMobileOpen={isMobileOpen}
+          setIsMobileOpen={setIsMobileOpen}
           onLogout={() => {
             setIsAuthenticated(false);
             localStorage.removeItem("isAuthenticated");
           }}
-          isMobileOpen={isMobileOpen}
-          setIsMobileOpen={setIsMobileOpen}
-          onToggleMobileSidebar={() => setIsMobileOpen((prev) => !prev)}
         />
-
+      </ActionsContext.Provider>
+      {/* Main Content */}
+      <div className="flex-1 transition-all duration-300">
         <ActionsContext.Provider
           value={{
             handleRefresh,
@@ -546,17 +549,30 @@ const App = () => {
             stats,
           }}
         >
+          <Header
+            handleOpenFilterModal={() => setShowFilterModal(true)}
+            handleCloseFilterModal={() => setShowFilterModal(false)}
+            showFilterModal={showFilterModal}
+            onLogout={() => {
+              setIsAuthenticated(false);
+              localStorage.removeItem("isAuthenticated");
+            }}
+            isMobileOpen={isMobileOpen}
+            setIsMobileOpen={setIsMobileOpen}
+            onToggleMobileSidebar={() => setIsMobileOpen((prev) => !prev)}
+          />
           {/* --- Animated Tab Switch --- */}
           <AnimatePresence mode="wait">
             {activeTab === "dashboard" && (
               <motion.div
+                className="mt-10"
                 key="dashboard"
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -30 }}
                 transition={{ duration: 0.3 }}
               >
-                <ActionButtons />
+                {/* <ActionButtons /> */}
                 <StatsGrid stats={stats} />
                 {isScrapingActive && (
                   <ScrapingProgress
