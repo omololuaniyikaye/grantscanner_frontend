@@ -530,25 +530,9 @@ const App = () => {
             localStorage.removeItem("isAuthenticated");
           }}
         />
-      </ActionsContext.Provider>
-      {/* Main Content */}
-      <div className="flex-1 transition-all duration-300">
-        <ActionsContext.Provider
-          value={{
-            handleRefresh,
-            handleSendEmail,
-            handleDownloadExcel,
-            handleSendCustomEmail,
-            showReport,
-            setShowReport,
-            isScrapingActive,
-            loadReport,
-            loading,
-            showNotification,
-            filteredGrants,
-            stats,
-          }}
-        >
+
+        {/* Main Content */}
+        <div className="flex-1 transition-all duration-300">
           <Header
             handleOpenFilterModal={() => setShowFilterModal(true)}
             handleCloseFilterModal={() => setShowFilterModal(false)}
@@ -606,47 +590,47 @@ const App = () => {
               </motion.div>
             )}
           </AnimatePresence>
-        </ActionsContext.Provider>
 
-        {/* Filter Modal */}
-        <AnimatePresence>
-          {showFilterModal && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="fixed inset-0 z-[100] flex items-center justify-start bg-black/40 backdrop-blur-sm"
-            >
-              <FilterControls
-                filters={filters}
-                onFilterChange={setFilters}
-                handleCloseFilterModal={() => setShowFilterModal(false)}
-                showFilterModal={showFilterModal}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+          {/* Filter Modal */}
+          <AnimatePresence>
+            {showFilterModal && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="fixed inset-0 z-[100] flex items-center justify-start bg-black/40 backdrop-blur-sm"
+              >
+                <FilterControls
+                  filters={filters}
+                  onFilterChange={setFilters}
+                  handleCloseFilterModal={() => setShowFilterModal(false)}
+                  showFilterModal={showFilterModal}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-        {/* Other Modals */}
-        <PerformanceReport
-          isOpen={showReport}
-          setIsOpen={setShowReport}
-          noReportAvailable={noReportAvailable}
-          loadReport={loadReport}
-          reportData={reportData}
-          loading={loading}
-        />
+          {/* Other Modals */}
+          <PerformanceReport
+            isOpen={showReport}
+            setIsOpen={setShowReport}
+            noReportAvailable={noReportAvailable}
+            loadReport={loadReport}
+            reportData={reportData}
+            loading={loading}
+          />
 
-        <CustomEmailModal
-          isOpen={showCustomEmailModal}
-          onClose={() => setShowCustomEmailModal(false)}
-          grants={filteredGrants}
-          showNotification={showNotification}
-        />
+          <CustomEmailModal
+            isOpen={showCustomEmailModal}
+            onClose={() => setShowCustomEmailModal(false)}
+            grants={filteredGrants}
+            showNotification={showNotification}
+          />
 
-        <Notification notification={notification} />
-      </div>
+          <Notification notification={notification} />
+        </div>
+      </ActionsContext.Provider>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   LayoutDashboard,
   FileText,
@@ -9,6 +9,9 @@ import {
   LogOut,
   ChartSpline,
   Sheet,
+  RefreshCcw,
+  Mail,
+  MailQuestionMark,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ActionsContext } from "../contexts/ActionsContexts";
@@ -19,29 +22,44 @@ export default function Sidebar({
   isMobileOpen,
   setIsMobileOpen,
   lastScanInfo,
+  onLogout,
 }) {
   const {
     handleDownloadExcel,
     handleSendCustomEmail,
+    handleSendEmail,
     setShowReport,
     isScrapingActive,
     loading,
+    handleRefresh,
     showReport,
 
     loadReport,
   } = useContext(ActionsContext);
   const [isCollapsed, setIsCollapsed] = useState(false);
+  // ✅ State to track if on a small screen
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+
+  useEffect(() => {
+    if (isMobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    return () => (document.body.style.overflow = "auto");
+  }, [isMobileOpen]);
 
   const navItems = [
-    { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "grants", label: "Grants", icon: FileText },
+    { id: "dashboard", label: "Overview", icon: LayoutDashboard },
+    { id: "grants", label: "Opportunities", icon: FileText },
   ];
 
   const SidebarContent = ({ isMobile = false, onLogout }) => (
-    <div className="h-full flex flex-col justify-between">
+    <div className="h-screen flex flex-col justify-between">
       {/* Logo */}
       {/* Logo + Close Button */}
-      <div className="px-4 py-6 flex items-center justify-between">
+      <div className="px-4 py-7 flex items-center justify-between">
         <div className="flex flex-col items-center gap-1.5">
           {isCollapsed ? (
             <img className="mt-1.5" src="/scidar-logo_cropped.webp" />
@@ -49,7 +67,7 @@ export default function Sidebar({
             <img
               src="/ScidarLogo.png"
               alt="logo"
-              className={` object-contain transition-all duration-300 ${
+              className={`object-contain transition-all duration-300 ${
                 isCollapsed && !isMobile
                   ? "h-8 w-8 mx-auto"
                   : "h-8 w-auto header-logo-inline"
@@ -75,6 +93,9 @@ export default function Sidebar({
 
       {/* Navigation */}
       <nav className="flex-1 flex flex-col -mt-1">
+        <p className="font-bold  py-1 pl-6 mb-3 border-b px-2">
+          {isCollapsed ? "" : "Pages"}
+        </p>
         {navItems.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
           return (
@@ -84,7 +105,7 @@ export default function Sidebar({
                 setActiveTab(id);
                 if (isMobile) setIsMobileOpen(false);
               }}
-              className={`flex items-center gap-2 px-4 py-2 text-left transition-all duration-200 ${
+              className={`flex items-center gap-2 ml-1 px-4 py-2 text-left transition-all duration-200 ${
                 active
                   ? "bg-blue-600/10 text-blue-600 font-semibold"
                   : "text-gray-600 hover:bg-gray-100"
@@ -93,7 +114,7 @@ export default function Sidebar({
               whileTap={{ scale: 0.97 }}
             >
               <Icon
-                className={`w-4 h-4 flex-shrink-0 ${
+                className={`w-5 h-5 flex-shrink-0 ${
                   active ? "text-blue-600" : "text-gray-500"
                 }`}
               />
@@ -103,48 +124,97 @@ export default function Sidebar({
             </motion.button>
           );
         })}
-        <div className="px-1.5">
-          <ActionsContext.Provider
-            value={{
-              handleDownloadExcel,
-              handleSendCustomEmail,
-              showReport,
-              setShowReport,
-              isScrapingActive,
-              loadReport,
-              loading,
-            }}
-          >
-            <div className="flex flex-col border-t border-gray-400">
-              <motion.button
-                onClick={() => setShowReport(true)}
-                whileHover={{ x: 3 }}
-                whileTap={{ scale: 0.97 }}
-                className={`flex items-center gap-2 px-2 py-2 text-left transition-all duration-200 text-gray-600 hover:bg-gray-100`}
-              >
-                <ChartSpline className="w-4 h-4 flex-shrink-0 text-gray-500" />
-                {(!isCollapsed || isMobile) && (
-                  <span className="whitespace-nowrap text-sm">
-                    Quarterly Report
-                  </span>
-                )}
-              </motion.button>
 
-              <motion.button
-                onClick={handleDownloadExcel}
-                whileHover={{ x: 3 }}
-                whileTap={{ scale: 0.97 }}
-                className={`flex items-center gap-2 px-2 py-2 text-left transition-all duration-200 text-gray-600 hover:bg-gray-100`}
-              >
-                <Sheet className="w-4 h-4 flex-shrink-0 text-gray-500" />
-                {(!isCollapsed || isMobile) && (
-                  <span className="whitespace-nowrap text-sm">
-                    Download Opportunities
-                  </span>
-                )}
-              </motion.button>
-            </div>
-          </ActionsContext.Provider>
+        {/* Other Navigation Buttons */}
+        <div className="px-2">
+          <motion.button
+            onClick={() => setShowReport(true)}
+            whileHover={{ x: 3 }}
+            whileTap={{ scale: 0.97 }}
+            className={`flex items-center gap-2 ml-1 px-2 py-2 text-left transition-all duration-200 text-gray-600 hover:bg-gray-100`}
+          >
+            <ChartSpline className="w-5 h-5 flex-shrink-0 text-gray-500" />
+            {(!isCollapsed || isMobile) && (
+              <span className="whitespace-nowrap text-sm">
+                Report Dashboard
+              </span>
+            )}
+          </motion.button>
+        </div>
+
+        <p className="font-bold py-1 pl-6 mt-4 border-gray-300 border-b ">
+          {isCollapsed ? "" : "Actions"}
+        </p>
+        <div className="flex flex-col justify-center items-center">
+          {/* === ACTION BUTTONS === */}
+          <div className="flex flex-col  mt-3">
+            {/* === Run Scanner === */}
+            <motion.button
+              onClick={handleRefresh}
+              disabled={isScrapingActive || loading}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className={`flex items-center gap-2 px-3 py-2.5 text-left text-xs font-semibold rounded-xl shadow-sm border border-gray-200 bg-white transition-all duration-200 ${
+                isScrapingActive || loading
+                  ? "text-gray-400 cursor-not-allowed bg-gray-100 shadow-none"
+                  : "hover:shadow-md hover:border-gray-300 hover:bg-gray-50"
+              }`}
+            >
+              <RefreshCcw
+                className={`w-4 h-4 flex-shrink-0 ${
+                  isScrapingActive || loading
+                    ? "text-gray-400"
+                    : "text-gray-600"
+                }`}
+              />
+              {(!isCollapsed || isMobile) && (
+                <span>
+                  {isScrapingActive
+                    ? "Scraping..."
+                    : loading
+                    ? "Starting..."
+                    : "Run Scanner"}
+                </span>
+              )}
+            </motion.button>
+
+            {/* === Send Email === */}
+            <motion.button
+              onClick={handleSendEmail}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center gap-2 px-3 py-2.5 mt-2 text-left text-xs font-semibold text-gray-700 rounded-xl shadow-sm border border-gray-200 bg-white transition-all duration-200 hover:shadow-md hover:border-gray-300 hover:bg-gray-50"
+            >
+              <Mail className="w-4 h-4 flex-shrink-0 text-gray-600" />
+              {(!isCollapsed || isMobile) && <span>Send Email Alert</span>}
+            </motion.button>
+
+            {/* === Send Custom Email === */}
+            <motion.button
+              onClick={handleSendCustomEmail}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center gap-2 px-3 py-2.5 mt-2 text-left text-xs font-semibold text-gray-700 rounded-xl shadow-sm border border-gray-200 bg-white transition-all duration-200 hover:shadow-md hover:border-gray-300 hover:bg-gray-50"
+            >
+              <MailQuestionMark className="w-4 h-4 flex-shrink-0 text-gray-600" />
+              {(!isCollapsed || isMobile) && <span>Send Custom Email</span>}
+            </motion.button>
+
+            {/* === Download Excel === */}
+            <motion.button
+              onClick={handleDownloadExcel}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center gap-2 px-3 py-2.5 mt-2 text-left text-xs font-semibold text-gray-700 rounded-xl shadow-sm border border-gray-200 bg-white transition-all duration-200 hover:shadow-md hover:border-gray-300 hover:bg-gray-50"
+            >
+              <Sheet className="w-4 h-4 flex-shrink-0 text-gray-600" />
+              {(!isCollapsed || isMobile) && (
+                <span className="whitespace-nowrap">
+                  Download Opportunities
+                </span>
+              )}
+            </motion.button>
+          </div>
         </div>
       </nav>
 
@@ -201,9 +271,9 @@ export default function Sidebar({
               animate={{ x: 0 }}
               exit={{ x: -210 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="md:hidden fixed top-0 left-0 h-screen w-48 bg-white shadow-2xl z-50"
+              className="md:hidden fixed top-0 left-0 h-screen w-56 bg-white shadow-2xl z-50"
             >
-              <SidebarContent isMobile={true} />
+              <SidebarContent onLogout={onLogout} isMobile={true} />
             </motion.div>
           </>
         )}
@@ -211,7 +281,7 @@ export default function Sidebar({
 
       {/* Desktop/Tablet Sidebar (Collapsible) */}
       <motion.div
-        animate={{ width: isCollapsed ? 48 : 218 }}
+        animate={{ width: isCollapsed ? 64 : 230 }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="hidden md:block sticky top-0 bottom-0 left-0 h-screen bg-white/80 backdrop-blur-lg border-r border-gray-200 shadow-sm z-50"
       >
@@ -227,7 +297,7 @@ export default function Sidebar({
           )}
         </button>
 
-        <SidebarContent />
+        <SidebarContent onLogout={onLogout} />
       </motion.div>
     </>
   );

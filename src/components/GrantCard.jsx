@@ -14,6 +14,42 @@ const GrantCard = ({
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  // ✅ New state for "Active Capture"
+  const [isActiveCapture, setIsActiveCapture] = useState(
+    grant.active_capture || false
+  );
+
+  // to handle active capture
+  const handleActiveCaptureChange = async (e) => {
+    const newValue = e.target.checked;
+    setIsActiveCapture(newValue);
+
+    try {
+      const response = await fetch(
+        `${API_BASE}/opportunities/${grant.unique_id}/capture`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ active_capture: newValue }),
+        }
+      );
+
+      if (!response.ok) throw new Error("Failed to update capture state");
+
+      showNotification(
+        newValue
+          ? "✅ Grant marked as Active Capture"
+          : "❎ Grant removed from Active Capture",
+        "success"
+      );
+    } catch (error) {
+      console.error(error);
+      showNotification("Error updating capture state", "error");
+      setIsActiveCapture(!newValue); // revert UI on failure
+    }
+  };
 
   const getDeadlineInfo = (deadline) => {
     if (!deadline)
@@ -167,11 +203,23 @@ const GrantCard = ({
             {grant.title}
           </h3>
           <div className="flex items-center gap-1.5">
-            {grant.is_new && (
-              <span className="bg-green-500 text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold">
-                NEW
+            {/* ✅ Active Capture Checkbox */}
+            <label className="flex items-center gap-1 text-xs font-medium cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isActiveCapture}
+                onChange={handleActiveCaptureChange}
+                className="w-3.5 h-3.5 accent-purple-600 cursor-pointer"
+                title="Mark as Active Capture"
+              />
+              <span
+                className={`${
+                  isActiveCapture ? "text-purple-700" : "text-gray-600"
+                }`}
+              >
+                Active Capture
               </span>
-            )}
+            </label>
 
             {/* Edit Button */}
             <button
@@ -363,20 +411,41 @@ const GrantCard = ({
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold">Application Status:</span>
-          <select
-            value={currentStatus}
-            onChange={handleStatusChange}
-            disabled={false}
-            className={`px-2 py-1 rounded-lg text-xs font-semibold border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all ${`${currentStatusOption.color} cursor-pointer hover:shadow-md`}`}
-          >
-            {statusOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+        <div className="flex items-center justify-between w-full">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold">Application Status:</span>
+            <select
+              value={currentStatus}
+              onChange={handleStatusChange}
+              disabled={false}
+              className={`px-2 py-1 rounded-lg text-xs font-semibold border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all ${`${currentStatusOption.color} cursor-pointer hover:shadow-md`}`}
+            >
+              {statusOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            {grant.is_new && (
+              <div className="relative inline-flex items-center gap-1">
+                <span className="absolute -top-1 -right-1 text-green-400 text-xs animate-ping">
+                  ✦
+                </span>
+                <span className="relative bg-gradient-to-r from-green-400 via-emerald-500 to-green-400 text-white px-2 py-0.5 rounded-md text-[10px] font-bold shadow-lg shadow-green-500/50 animate-pulse">
+                  NEW
+                </span>
+                {/* Sparkle effects */}
+                <span className="absolute -top-1 -right-1 text-green-400 text-xs animate-ping">
+                  ✦
+                </span>
+                <span className="absolute -bottom-1 -left-1 text-emerald-400 text-[8px] animate-pulse delay-150">
+                  ✦
+                </span>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 

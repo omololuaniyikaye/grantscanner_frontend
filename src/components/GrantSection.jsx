@@ -25,7 +25,7 @@ const GrantSection = ({
 
   return (
     <>
-      <div className="mt-10 bg-white/95 backdrop-blur-md p-5 shadow-xl">
+      <div className="mt-2 bg-white/95 backdrop-blur-md p-5 shadow-xl">
         <div className="flex justify-between items-center mb-5">
           <div className="flex items-center gap-2">
             <div className="bg-black/10 p-3 rounded-full">
@@ -38,14 +38,14 @@ const GrantSection = ({
           <div className="flex items-center  gap-2">
             <button
               onClick={() => loadOpportunities()}
-              className="flex text-sm gap-2 items-center bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition-colors font-semibold"
+              className="flex text-xs gap-2 items-center bg-blue-500 text-white px-2 py-1 rounded-lg hover:bg-blue-600 transition-colors font-semibold"
               disabled={loading}
             >
               <RotateCw /> Refresh
             </button>
             <button
               onClick={() => setShowAddForm(true)}
-              className="flex text-sm gap-2 items-center bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors font-semibold"
+              className="flex text-xs gap-2 items-center bg-green-500 text-white px-2 py-1 rounded-lg hover:bg-green-600 transition-colors font-semibold"
             >
               <Plus /> Add New
             </button>
