@@ -27,7 +27,7 @@ const ScrapingProgress = ({ progress, onCancel, isCancelling }) => {
   };
 
   return (
-    <div className="bg-white/95 backdrop-blur-md p-6 mb-5 shadow-xl">
+    <div className="bg-white/95 backdrop-blur-md p-6 mb-5 shadow-xl w-[90%] sm:w-[96%] mx-auto rounded-2xl">
       <div className="flex justify-between items-center mb-4">
         <div>
           <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">

@@ -19,6 +19,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import ActionButtons from "./components/ActionButtons";
 import { ActionsContext } from "./contexts/ActionsContexts";
 import Sidebar from "./components/SideBar";
+import ActiveCaptureTracker from "./components/ActiveCaptureTracker";
 // Main App Component
 const App = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -33,6 +34,7 @@ const App = () => {
   const [isCancelling, setIsCancelling] = useState(false);
   const [reportData, setReportData] = useState(null);
   const [noReportAvailable, setNoReportAvailable] = useState(false);
+  const [highlightedGrantId, setHighlightedGrantId] = useState();
   const [scrapingProgress, setScrapingProgress] = useState({
     current_index: 0,
     total: 0,
@@ -51,8 +53,21 @@ const App = () => {
 
   const [activeTab, setActiveTab] = useState("dashboard"); // "dashboard" or "grants"
   const [showFilterModal, setShowFilterModal] = useState(false);
+  const [highlightCaptureId, setHighlightCaptureId] = useState(null);
 
   const { notification, showNotification } = useNotifications();
+
+  // ✅ Add this function (if not already there)
+  const handleTrackerNavigation = useCallback((grantId) => {
+    console.log("🔍 Navigating to tracker with grant:", grantId); // Debug log
+    setActiveTab("tracker");
+    setHighlightedGrantId(grantId);
+
+    // Clear highlight after 5 seconds
+    setTimeout(() => {
+      setHighlightedGrantId(null);
+    }, 5000);
+  }, []);
 
   // Check authentication status on mount
   useEffect(() => {
@@ -116,7 +131,17 @@ const App = () => {
       const data = await response.json();
 
       if (data && data.length > 0) {
-        setGrantsData(data);
+        // ✅ Merge with localStorage active captures
+        const activeCaptureData = JSON.parse(
+          localStorage.getItem("active_capture_grants") || "{}"
+        );
+
+        const mergedData = data.map((grant) => ({
+          ...grant,
+          active_capture:
+            activeCaptureData[grant.unique_id]?.active_capture || false,
+        }));
+        setGrantsData(mergedData);
       } else {
         const sampleData = [];
         setGrantsData(sampleData);
@@ -501,7 +526,7 @@ const App = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-purple-100 via-blue-50 to-purple-100">
+    <div className="flex min-h-screen bg-gradient-to-br from-purple-100 via-blue-50 to-purple-100 pb-5">
       <ActionsContext.Provider
         value={{
           handleRefresh,
@@ -516,6 +541,7 @@ const App = () => {
           showNotification,
           filteredGrants,
           stats,
+          highlightCaptureId,
         }}
       >
         {/* Sidebar */}
@@ -549,7 +575,7 @@ const App = () => {
           <AnimatePresence mode="wait">
             {activeTab === "dashboard" && (
               <motion.div
-                className="mt-10"
+                className="mt-5"
                 key="dashboard"
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -586,6 +612,25 @@ const App = () => {
                   handleStatusUpdate={handleStatusUpdate}
                   onGrantUpdate={handleGrantUpdate}
                   onGrantDelete={handleGrantDelete}
+                  onTrackerClick={handleTrackerNavigation}
+                />
+              </motion.div>
+            )}
+
+            {activeTab === "tracker" && (
+              <motion.div
+                key="tracker"
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -30 }}
+                transition={{ duration: 0.3 }}
+              >
+                {/* lazy import or direct import at top is fine */}
+                <ActiveCaptureTracker
+                  highlightId={highlightCaptureId}
+                  // pass any handlers or props you'd like
+                  highlightedGrantId={highlightedGrantId}
+                  filteredGrants={filteredGrants}
                 />
               </motion.div>
             )}

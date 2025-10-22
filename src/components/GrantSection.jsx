@@ -13,6 +13,7 @@ const GrantSection = ({
   handleStatusUpdate,
   onGrantUpdate,
   onGrantDelete,
+  onTrackerClick,
 }) => {
   const [showAddForm, setShowAddForm] = useState(false);
 
@@ -25,11 +26,11 @@ const GrantSection = ({
 
   return (
     <>
-      <div className="mt-2 bg-white/95 backdrop-blur-md p-5 shadow-xl">
-        <div className="flex justify-between items-center mb-5">
+      <div className="mt-2 bg-white/95 backdrop-blur-md px-5 py-2">
+        <div className="flex justify-between items-center mb-2">
           <div className="flex items-center gap-2">
-            <div className="bg-black/10 p-3 rounded-full">
-              <PackageOpen />
+            <div className="bg-black/10 p-2 rounded-full">
+              <PackageOpen className="w-5 h-5" />
             </div>
             <h2 className="text-[18px] font-bold text-gray-800 ">
               <span>Grant Opportunities</span>
@@ -38,16 +39,19 @@ const GrantSection = ({
           <div className="flex items-center  gap-2">
             <button
               onClick={() => loadOpportunities()}
-              className="flex text-xs gap-2 items-center bg-blue-500 text-white px-2 py-1 rounded-lg hover:bg-blue-600 transition-colors font-semibold"
+              className="flex text-xs gap-2 items-center bg-blue-500 text-white px-2 py-2 rounded-lg hover:bg-blue-600 transition-colors font-semibold"
               disabled={loading}
             >
-              <RotateCw /> Refresh
+              <RotateCw
+                className={loading ? `animate-spin w-3 h-3` : `w-3 h-3`}
+              />{" "}
+              Refresh
             </button>
             <button
               onClick={() => setShowAddForm(true)}
-              className="flex text-xs gap-2 items-center bg-green-500 text-white px-2 py-1 rounded-lg hover:bg-green-600 transition-colors font-semibold"
+              className="flex text-xs gap-2 items-center bg-green-500 text-white px-2 py-2 rounded-lg hover:bg-green-600 transition-colors font-semibold"
             >
-              <Plus /> Add New
+              <Plus className="w-3 h-3" /> Add New
             </button>
           </div>
         </div>
@@ -70,6 +74,7 @@ const GrantSection = ({
                 handleStatusUpdate={handleStatusUpdate}
                 onGrantUpdate={onGrantUpdate}
                 onGrantDelete={onGrantDelete}
+                onTrackerClick={onTrackerClick}
               />
             ))
           )}

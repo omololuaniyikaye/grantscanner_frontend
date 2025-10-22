@@ -361,7 +361,7 @@ const AnalyticsDashboard = ({ grants }) => {
   };
 
   return (
-    <div className="bg-white/95 backdrop-blur-md p-5 mb-5 shadow-xl">
+    <div className="bg-white/95 backdrop-blur-md p-5 mb-5 shadow-2xl w-[90%] sm:w-[96%] rounded-2xl mx-auto">
       <div className=" flex items-center gap-3 mb-5">
         <div className="bg-black/10 p-3 rounded-full">
           <ChartCandlestick className="w-5 h-5 text-black" />

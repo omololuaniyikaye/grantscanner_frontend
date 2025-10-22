@@ -12,6 +12,7 @@ import {
   RefreshCcw,
   Mail,
   MailQuestionMark,
+  FileSearch,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ActionsContext } from "../contexts/ActionsContexts";
@@ -53,6 +54,7 @@ export default function Sidebar({
   const navItems = [
     { id: "dashboard", label: "Overview", icon: LayoutDashboard },
     { id: "grants", label: "Opportunities", icon: FileText },
+    { id: "tracker", label: "Tracker", icon: FileSearch },
   ];
 
   const SidebarContent = ({ isMobile = false, onLogout }) => (
